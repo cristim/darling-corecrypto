@@ -5,6 +5,11 @@ Two files, copied unmodified from the `darling-libressl` repository (the
 `470abfc79fc4c5c704c5cc1a978b8d88a1461ebc`. The OpenBSD revision ids are in the
 first line of each file.
 
+Cross-check against the upstream release: both files are byte-identical to the ones in
+`libressl-2.8.3.tar.gz` from the OpenBSD LibreSSL mirror (cdn.openbsd.org/pub/OpenBSD/LibreSSL/),
+SHA-256 `9b640b13047182761a99ce3e4f000be9687566e0828b4a72709e9e6a3ef98477`
+(computed from the downloaded tarball, `sha256sum`).
+
 | file | origin | licence |
 |---|---|---|
 | `crypto/chacha/chacha-merged.c` | D. J. Bernstein, chacha-merged.c version 20080118 | public domain |
