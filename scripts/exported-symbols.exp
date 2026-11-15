@@ -313,8 +313,8 @@ _ccgcm_one_shot_legacy
 _ccgcm_set_iv_legacy
 _cch2c
 _cchkdf
-#_cchkdf_expand
-#_cchkdf_extract
+_cchkdf_expand
+_cchkdf_extract
 _cchmac
 _cchmac_final
 _cchmac_init
