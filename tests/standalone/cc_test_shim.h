@@ -4,7 +4,8 @@
  * Direct build (host, fast): CC_SYM(f) is &f, linked from the repository sources.
  * Guest build (-DCC_TEST_DLSYM): CC_SYM(f) is dlsym() into the installed
  * libcorecrypto, so a missing export is a "FAIL <name>: symbol missing" line
- * and not a launch failure. DYLD_LIBRARY_PATH in the guest selects a rebuilt
+ * and not a launch failure (cc_test_sym("name") looks a name up by string in either build).
+ * DYLD_LIBRARY_PATH in the guest selects a rebuilt
  * dylib in place of the installed one.
  */
 #ifndef CC_TEST_SHIM_H
@@ -24,8 +25,8 @@ static int cc_test_failures;
 	if (cond) CC_PASS(name); else CC_FAIL(name, __VA_ARGS__); \
 } while (0)
 
-#ifdef CC_TEST_DLSYM
 #include <dlfcn.h>
+#ifdef CC_TEST_DLSYM
 #ifndef CC_TEST_LIB
 #define CC_TEST_LIB "/usr/lib/system/libcorecrypto.dylib"
 #endif
@@ -37,6 +38,8 @@ static void *cc_test_sym(const char *name) {
 }
 #define CC_SYM(name) cc_test_sym(#name)
 #else
+/* By-name lookup in a direct build needs the executable's symbols exported (-rdynamic). */
+static void *cc_test_sym(const char *name) { return dlsym(RTLD_DEFAULT, name); }
 #define CC_SYM(name) ((void *)&(name))
 #endif
 
