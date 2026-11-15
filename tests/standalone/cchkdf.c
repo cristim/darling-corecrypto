@@ -150,6 +150,18 @@ static void test_edges(void) {
 	CC_CHECK("expand: zero length", rc == 0, "rc=%d", rc);
 	free(okm);
 
+	/* The output must not overlap the prk or the info: re-keying per block would read overwritten bytes. */
+	uint8_t shared[96], before[96];
+	memset(shared, 0x5a, sizeof shared);
+	memcpy(shared, a3->prk, 32);
+	memcpy(before, shared, sizeof shared);
+	rc = expand(di, 32, shared, 0, NULL, 64, shared);
+	CC_CHECK("expand refuses an output that starts at the prk", rc != 0 && !memcmp(shared, before, sizeof shared), "rc=%d or buffer modified", rc);
+	rc = expand(di, 32, a3->prk, 16, shared + 8, 64, shared);
+	CC_CHECK("expand refuses an output that overlaps the info", rc != 0 && !memcmp(shared, before, sizeof shared), "rc=%d or buffer modified", rc);
+	rc = expand(di, 32, shared, 0, NULL, 32, shared + 32);
+	CC_CHECK("expand accepts adjacent buffers", rc == 0, "rc=%d", rc);
+
 	uint8_t out[16];
 	CC_CHECK("extract rejects a NULL digest", extract(NULL, 0, NULL, 1, a3->ikm, prk_a) != 0, "accepted");
 	CC_CHECK("expand rejects a NULL digest", expand(NULL, 32, a3->prk, 0, NULL, 16, out) != 0, "accepted");
