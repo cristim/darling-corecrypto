@@ -15,10 +15,11 @@
  *
  * Needs 64-bit cc_unit. Direct build from the repository root (aarch64 host:
  * add -D__arm64__):
- *   clang -fsanitize=address,undefined -fno-sanitize-recover=all -w \
+ *   clang -fsanitize=address,undefined -fno-sanitize=function -fno-sanitize-recover=all -w \
  *     -Iinclude $(sed -n '/set(corecrypto_sources/,/^)/p' CMakeLists.txt \
  *     | grep 'src/' | tr -d '\t ' | sort -u) tests/standalone/exported_names.c \
  *     -o /tmp/exported_names && /tmp/exported_names
+ * (-fno-sanitize=function: the tests call through void-typed function pointers.)
  * Guest build: see cc_test_shim.h (-DCC_TEST_DLSYM, no library sources).
  */
 #include <corecrypto/ccdh.h>
