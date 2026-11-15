@@ -14,6 +14,7 @@ Classes (see include/corecrypto/private/ccstubs.h):
          means "weak" and so rejects the key.
   null   a pointer callers can check (mode accessors, ccder decoders, group constructors).
   false  a verifier returning bool.
+  zero   the ccder *_n size decoders: 0 means "not parseable" (callers test size == 0).
   abort  a size, limb, checksum, predicate or comparison: no in-band error value exists.
 """
 import re, subprocess, sys
@@ -30,6 +31,7 @@ fndef = re.compile(r'^(?:[A-Za-z_][^;=]*?\b)?(\w+)\s*\([^;]*$')
 
 # results where an error value would be mistaken for data
 ABORT_INT = {'ccz_cmp', 'ccz_cmpi'}          # a comparison result
+ZERO_SIZE = {"ccder_decode_dhparam_n", "ccder_decode_rsa_pub_n", "ccder_decode_rsa_priv_n"}  # DER size decoders: 0 = failure
 FALSE_BOOL = {'ccsrp_client_verify_session'}  # a verifier: false = not verified
 
 
@@ -37,6 +39,8 @@ def classify(ret, name):
     r = re.sub(r'\bconst\b', '', ret).strip()
     if name in ABORT_INT:
         return 'abort'
+    if name in ZERO_SIZE:
+        return 'zero'
     if r == 'int':
         return 'error'
     if r == 'bool':
@@ -70,7 +74,7 @@ if mode == '--classify':
             if not f or f[1] not in exported:
                 continue
             arg = m.group(2)
-            cls = 'abort' if arg is None else 'error' if 'CCERR' in arg else 'false' if arg == 'false' else 'null'
+            cls = 'abort' if arg is None else 'error' if 'CCERR' in arg else 'false' if arg == 'false' else 'zero' if arg == '0' else 'null'
             print('%s %s %s' % (src, f[1], cls))
     sys.exit(0)
 

@@ -63,7 +63,7 @@ int ccrsa_import_pub(ccrsa_pub_ctx_t key, size_t inlen, const uint8_t *der) {
 
 cc_size ccder_decode_rsa_pub_n(const uint8_t *der, const uint8_t *der_end)
 {
-	CC_STUB_ABORT();
+	CC_STUB_RETURN(0);
 }
 
 int ccrsa_pub_crypt(ccrsa_pub_ctx_t key, cc_unit* out, const cc_unit* in) {
@@ -102,7 +102,7 @@ int ccrsa_priv_crypt(ccrsa_full_ctx_t key, cc_unit *out, const cc_unit *in)
 
 cc_size ccder_decode_rsa_priv_n(const uint8_t *der, const uint8_t *der_end)
 {
-	CC_STUB_ABORT();
+	CC_STUB_RETURN(0);
 }
 
 const uint8_t *ccder_decode_rsa_priv(const ccrsa_full_ctx_t key, const uint8_t *der, const uint8_t *der_end)

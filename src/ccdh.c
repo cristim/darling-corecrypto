@@ -18,7 +18,7 @@ int ccdh_generate_key(ccdh_const_gp_t gp, struct ccrng_state *rng,
 }
 
 cc_size ccder_decode_dhparam_n(const uint8_t *der, const uint8_t *der_end) {
-	CC_STUB_ABORT();
+	CC_STUB_RETURN(0);
 }
 
 const uint8_t *ccder_decode_dhparams(ccdh_gp_t gp, const uint8_t *der, const uint8_t *der_end) {

@@ -3,7 +3,7 @@
  * behaviour: callers would use a garbage pointer or error code). They fail loudly:
  *  - returning stubs print ONE line naming the function (stderr, once per process,
  *    even when called twice) and return an error value: non-zero for an error code,
- *    NULL for a pointer, false for a verifier. Never a success value.
+ *    NULL for a pointer, false for a verifier, 0 for a ccder *_n size decoder. Never a success value.
  *  - stubs whose result has no in-band error value (a size, a limb, a checksum, a
  *    predicate, a comparison) print the same line and abort.
  * Each name is called in a forked child with no arguments (a stub reads none). The
@@ -65,10 +65,15 @@ static const char *const false_stubs[] = {
 	NULL,
 };
 
+/* ccder *_n size decoders: 0 is the failure value */
+static const char *const zero_stubs[] = {
+	"ccder_decode_dhparam_n", "ccder_decode_rsa_priv_n", "ccder_decode_rsa_pub_n",
+	NULL,
+};
+
 /* no in-band error value: must abort */
 static const char *const abort_stubs[] = {
-	"ccder_decode_dhparam_n", "ccder_decode_rsa_priv_n", "ccder_decode_rsa_pub_n", "ccder_encode_eckey_size",
-	"ccder_encode_rsa_priv_size", "ccder_encode_rsa_pub_size", "ccdes_cbc_cksum",
+	"ccder_encode_eckey_size", "ccder_encode_rsa_priv_size", "ccder_encode_rsa_pub_size", "ccdes_cbc_cksum",
 	"ccec_compact_import_pub_size", "ccec_rfc6637_wrap_key_size", "ccec_signature_r_s_size", "ccn_addmul1",
 	"ccn_mul1", "ccz_bit", "ccz_bitlen", "ccz_cmp", "ccz_cmpi", "ccz_is_negative", "ccz_is_one", "ccz_is_prime",
 	"ccz_is_zero", "ccz_size", "ccz_trailing_zeros", "ccz_write_int_size", "ccz_write_radix_size",
@@ -76,7 +81,7 @@ static const char *const abort_stubs[] = {
 	NULL,
 };
 
-enum kind { ERROR_CODE, NULL_POINTER, FALSE_BOOL, ABORTS };
+enum kind { ERROR_CODE, NULL_POINTER, FALSE_BOOL, ZERO_SIZE, ABORTS };
 
 /* Child: call twice, exit 0 only if both results are the failure value. */
 static void child_calls(void *sym, enum kind kind) {
@@ -88,6 +93,8 @@ static void child_calls(void *sym, enum kind kind) {
 			ok &= ((void *(*)(void))sym)() == NULL;
 		else if (kind == FALSE_BOOL)
 			ok &= !((bool (*)(void))sym)();
+		else if (kind == ZERO_SIZE)
+			ok &= ((size_t (*)(void))sym)() == 0;
 		else
 			((void (*)(void))sym)();
 	}
@@ -150,6 +157,8 @@ int main(void) {
 		test_stub(*p, NULL_POINTER);
 	for (const char *const *p = false_stubs; *p; p++)
 		test_stub(*p, FALSE_BOOL);
+	for (const char *const *p = zero_stubs; *p; p++)
+		test_stub(*p, ZERO_SIZE);
 	for (const char *const *p = abort_stubs; *p; p++)
 		test_stub(*p, ABORTS);
 	CC_TEST_MAIN_END();

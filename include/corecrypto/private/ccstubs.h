@@ -21,6 +21,7 @@
  *  - an error code (int)             CC_STUB_RETURN(CCERR_INTERNAL): callers take their error path
  *  - a pointer callers may check     CC_STUB_RETURN(NULL), or a typed null for ccdh_const_gp_t
  *  - a bool verifier                 CC_STUB_RETURN(false)
+ *  - a DER size decoder (ccder_*_n)  CC_STUB_RETURN(0): 0 is its failure value, callers test size == 0
  *  - a size, a limb, a checksum, a   CC_STUB_ABORT(): there is no in-band error value, and a made-up one
  *    predicate or comparison           would be taken as data
  *
