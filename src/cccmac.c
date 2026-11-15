@@ -1,8 +1,9 @@
 #include <corecrypto/cccmac.h>
+#include <corecrypto/private/ccstubs.h>
 #include <stdio.h>
 
 int cccmac_init(const struct ccmode_cbc *cbc, cccmac_ctx_t ctx, int key_length, const void *key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 void cccmac_block_update(const struct ccmode_cbc *cbc, cccmac_ctx_t cmac,

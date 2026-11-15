@@ -1,4 +1,5 @@
 #include <corecrypto/ccder.h>
+#include <corecrypto/private/ccstubs.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -288,14 +289,14 @@ uint8_t *ccder_encode_raw_octet_string(size_t s_size, const uint8_t *s,
 }
 
 size_t ccder_encode_eckey_size(size_t priv_size, ccoid_t oid, size_t pub_size) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 uint8_t *ccder_encode_eckey(size_t priv_size, const uint8_t *priv_key,
                             ccoid_t oid,
                             size_t pub_size, const uint8_t *pub_key,
                             uint8_t *der, uint8_t *der_end) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(NULL);
 }
 
 uint8_t *
@@ -509,5 +510,5 @@ const uint8_t *ccder_decode_eckey(uint64_t *version,
                                   ccoid_t *oid,
                                   size_t *pub_size, const uint8_t **pub_key,
                                   const uint8_t *der, const uint8_t *der_end) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(NULL);
 }

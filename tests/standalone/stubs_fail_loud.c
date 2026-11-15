@@ -27,26 +27,52 @@
 
 /* int error codes: must return non-zero */
 static const char *const error_stubs[] = {
+	"cccmac_init", "ccdes_key_is_weak", "ccdh_compute_key", "ccdh_generate_key", "ccdh_import_pub",
+	"ccdh_init_gp", "ccec_compact_generate_key", "ccec_compact_import_pub", "ccec_compute_key",
+	"ccec_der_import_priv", "ccec_der_import_priv_keytype", "ccec_generate_key_fips",
+	"ccec_generate_key_legacy", "ccec_get_fullkey_components", "ccec_get_pubkey_components", "ccec_make_priv",
+	"ccec_make_pub", "ccec_sign", "ccec_sign_composite", "ccec_verify_composite", "ccec_x963_import_priv",
+	"ccec_x963_import_pub", "ccgcm_set_iv_legacy", "ccrsa_export_pub", "ccrsa_generate_fips186_key",
+	"ccrsa_generate_key", "ccrsa_make_fips186_key", "ccrsa_priv_crypt", "ccrsa_sign_pkcs1v15",
+	"ccsrp_client_process_challenge", "ccsrp_client_start_authentication", "ccsrp_generate_verifier",
+	"ccz_random_bits", "ccz_read_radix",
 	NULL,
 };
 
 /* pointers callers can check (mode accessors, group constructors, ccder codecs): must return NULL */
 static const char *const null_stubs[] = {
-	"ccdh_gp_rfc2409group02", "ccdh_gp_rfc3526group05", "ccdh_gp_rfc3526group14", "ccdh_gp_rfc3526group15",
-	"ccdh_gp_rfc3526group16", "ccdh_gp_rfc3526group17", "ccdh_gp_rfc3526group18",
-	"ccdh_gp_rfc5114_MODP_1024_160", "ccdh_gp_rfc5114_MODP_2048_224", "ccdh_gp_rfc5114_MODP_2048_256",
-	"ccsrp_gp_rfc5054_1024", "ccsrp_gp_rfc5054_2048", "ccsrp_gp_rfc5054_3072", "ccsrp_gp_rfc5054_4096",
-	"ccsrp_gp_rfc5054_8192",
+	"ccblowfish_cbc_decrypt_mode", "ccblowfish_cbc_encrypt_mode", "ccblowfish_cfb8_decrypt_mode",
+	"ccblowfish_cfb8_encrypt_mode", "ccblowfish_cfb_decrypt_mode", "ccblowfish_cfb_encrypt_mode",
+	"ccblowfish_ctr_crypt_mode", "ccblowfish_ecb_decrypt_mode", "ccblowfish_ecb_encrypt_mode",
+	"ccblowfish_ofb_crypt_mode", "cccast_cbc_decrypt_mode", "cccast_cbc_encrypt_mode",
+	"cccast_cfb8_decrypt_mode", "cccast_cfb8_encrypt_mode", "cccast_cfb_decrypt_mode",
+	"cccast_cfb_encrypt_mode", "cccast_ctr_crypt_mode", "cccast_ecb_decrypt_mode", "cccast_ecb_encrypt_mode",
+	"cccast_ofb_crypt_mode", "ccder_decode_dhparams", "ccder_decode_eckey", "ccder_decode_rsa_priv",
+	"ccder_encode_eckey", "ccder_encode_rsa_priv", "ccdh_gp_rfc2409group02", "ccdh_gp_rfc3526group05",
+	"ccdh_gp_rfc3526group14", "ccdh_gp_rfc3526group15", "ccdh_gp_rfc3526group16", "ccdh_gp_rfc3526group17",
+	"ccdh_gp_rfc3526group18", "ccdh_gp_rfc5114_MODP_1024_160", "ccdh_gp_rfc5114_MODP_2048_224",
+	"ccdh_gp_rfc5114_MODP_2048_256", "ccec_curve_for_length_lookup", "ccrc2_cbc_decrypt_mode",
+	"ccrc2_cbc_encrypt_mode", "ccrc2_cfb8_decrypt_mode", "ccrc2_cfb8_encrypt_mode", "ccrc2_cfb_decrypt_mode",
+	"ccrc2_cfb_encrypt_mode", "ccrc2_ctr_crypt_mode", "ccrc2_ecb_decrypt_mode", "ccrc2_ecb_encrypt_mode",
+	"ccrc2_ofb_crypt_mode", "ccsrp_gp_rfc5054_1024", "ccsrp_gp_rfc5054_2048", "ccsrp_gp_rfc5054_3072",
+	"ccsrp_gp_rfc5054_4096", "ccsrp_gp_rfc5054_8192",
 	NULL,
 };
 
 /* verifiers: must return false */
 static const char *const false_stubs[] = {
+	"ccsrp_client_verify_session",
 	NULL,
 };
 
 /* no in-band error value: must abort */
 static const char *const abort_stubs[] = {
+	"ccder_decode_dhparam_n", "ccder_decode_rsa_priv_n", "ccder_decode_rsa_pub_n", "ccder_encode_eckey_size",
+	"ccder_encode_rsa_priv_size", "ccder_encode_rsa_pub_size", "ccdes_cbc_cksum",
+	"ccec_compact_import_pub_size", "ccec_rfc6637_wrap_key_size", "ccec_signature_r_s_size", "ccn_addmul1",
+	"ccn_mul1", "ccz_bit", "ccz_bitlen", "ccz_cmp", "ccz_cmpi", "ccz_is_negative", "ccz_is_one", "ccz_is_prime",
+	"ccz_is_zero", "ccz_size", "ccz_trailing_zeros", "ccz_write_int_size", "ccz_write_radix_size",
+	"ccz_write_uint_size",
 	NULL,
 };
 
