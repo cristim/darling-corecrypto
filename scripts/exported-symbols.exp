@@ -63,7 +63,7 @@ _cccast_ecb_decrypt_mode
 _cccast_ecb_encrypt_mode
 _cccast_ofb_crypt_mode
 #_cccbc_one_shot
-#_ccchacha20
+_ccchacha20
 #_ccchacha20_final
 #_ccchacha20_init
 #_ccchacha20_reset
@@ -72,12 +72,12 @@ _cccast_ofb_crypt_mode
 #_ccchacha20_update
 #_ccchacha20poly1305_aad
 #_ccchacha20poly1305_decrypt
-#_ccchacha20poly1305_decrypt_oneshot
+_ccchacha20poly1305_decrypt_oneshot
 #_ccchacha20poly1305_encrypt
-#_ccchacha20poly1305_encrypt_oneshot
+_ccchacha20poly1305_encrypt_oneshot
 #_ccchacha20poly1305_finalize
 #_ccchacha20poly1305_incnonce
-#_ccchacha20poly1305_info
+_ccchacha20poly1305_info
 #_ccchacha20poly1305_init
 #_ccchacha20poly1305_reset
 #_ccchacha20poly1305_setnonce
