@@ -11,10 +11,11 @@
  * Direct build from the repository root (aarch64 host: add -D__arm64__).
  * -fno-sanitize=alignment: the existing cchmac context puts a ccdigest_state at a
  * 4-byte-aligned offset, which UBSan reports and which is not part of this test:
- *   clang -fsanitize=address,undefined -fno-sanitize=alignment -fno-sanitize-recover=all -w \
+ *   clang -fsanitize=address,undefined -fno-sanitize=alignment,function -fno-sanitize-recover=all -w \
  *     -Iinclude $(sed -n '/set(corecrypto_sources/,/^)/p' CMakeLists.txt \
  *     | grep 'src/' | tr -d '\t ' | sort -u) tests/standalone/cchkdf.c \
  *     -o /tmp/cchkdf && /tmp/cchkdf
+ * (-fno-sanitize=function: the tests call through void-typed function pointers.)
  * Guest build: see cc_test_shim.h (-DCC_TEST_DLSYM, no library sources).
  */
 #include <stdint.h>
