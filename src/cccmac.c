@@ -41,5 +41,7 @@ void cccmac_final_generate(cccmac_ctx_t ctx, size_t dataLength, void *macOut) {
 }
 
 const struct ccmode_cbc* cccmac_cbc(cccmac_ctx_t ctx) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	// No sound answer: the CMAC context above has no slot that records its CBC mode.
+	fprintf(stderr, "DARLING CRYPTO STUB: %s: not implemented, the CMAC context does not record its mode\n", __PRETTY_FUNCTION__);
+	return NULL;
 }
