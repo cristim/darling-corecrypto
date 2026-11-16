@@ -589,14 +589,17 @@ _ccz_write_uint_size
 _ccz_zero
 _cczp_init
 _cczp_init_with_recip
+_cczp_n
 #_cczp_inv
 _cczp_n
 _cczp_power
+_cczp_prime
 #_cczp_power_fast
 _cczp_prime
 #_csss_shamir_share_bag_can_recover_secret
 #_fipspost_post
 #_fipspost_trace_vtable
+_cch2c
 _cch2c_p256_sha256_sswu_ro_info
 _cch2c_p384_sha512_sswu_ro_info
 _cch2c_p521_sha512_sswu_ro_info

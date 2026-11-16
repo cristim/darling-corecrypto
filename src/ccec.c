@@ -759,6 +759,31 @@ static bool ccec_verify_component_in_range(cc_size n, const cc_unit* x, const cc
 	return any != 0 && ccn_cmp(n, x, order) < 0;
 }
 
+// ANSI X9.62 and SEC 1 (C.5) encode the signature as a DER Ecdsa-Sig-Value.
+// The decoders accept the BER forms too, so check the DER rules (ITU-T X.690)
+// on what they consumed: a one-octet tag followed by a length in the fewest
+// octets (10.1), and INTEGER contents that are non-empty and in the fewest
+// octets with no sign bit (8.3.1, 8.3.2), since r and s are positive.
+static bool ccec_verify_der_header_is_minimal(const uint8_t* tlv, const uint8_t* content, size_t len) {
+	return (size_t)(content - tlv) == 1 + ccder_sizeof_len(len);
+}
+
+static bool ccec_verify_der_integer_is_canonical(const uint8_t* tlv, const uint8_t* tlv_end) {
+	size_t len = 0;
+	const uint8_t* const content = ccder_decode_tl(CCDER_INTEGER, &len, tlv, tlv_end);
+	if (content == NULL || len == 0 || content + len != tlv_end)
+		return false;
+	if (!ccec_verify_der_header_is_minimal(tlv, content, len))
+		return false;
+	// a set top bit makes the value negative
+	if (content[0] & 0x80)
+		return false;
+	// a leading zero octet is only allowed in front of a set top bit
+	if (len > 1 && content[0] == 0 && !(content[1] & 0x80))
+		return false;
+	return true;
+}
+
 int ccec_verify(ccec_pub_ctx_t key, size_t digest_len, const uint8_t* digest, size_t sig_len, const uint8_t* sig, bool* valid) {
 	const cc_size n = ccec_ctx_n(key);
 	const ccec_const_cp_t curve = ccec_ctx_cp(key);
@@ -818,6 +843,12 @@ int ccec_verify(ccec_pub_ctx_t key, size_t digest_len, const uint8_t* digest, si
 		return CCERR_OK;
 	}
 
+	if (!ccec_verify_der_header_is_minimal(sig, seq_start, (size_t)(seq_end - seq_start)) ||
+	    !ccec_verify_der_integer_is_canonical(seq_start, s_start) ||
+	    !ccec_verify_der_integer_is_canonical(s_start, s_end)) {
+		*valid = false;
+		return CCERR_OK;
+	}
 	// FIPS 186-4 6.4 / X9.62 7.4.1: both components must lie in [1, n-1]. r and s
 	// are public here, so these branches do not depend on secrets.
 	if (!ccec_verify_component_in_range(n, r, order) || !ccec_verify_component_in_range(n, s, order)) {
@@ -1026,8 +1057,10 @@ int ccec_generate_key(ccec_const_cp_t cp, struct ccrng_state* rng, ccec_full_ctx
 			memset(tmp_k, 0, sizeof tmp_k);
 
 			// 64 bits more than the order, so the reduction below is uniform up to 2^-64 (FIPS 186-4 B.4.1)
-			if (ccn_random_bits(ccn_bitlen(n, ccec_cp_o(cp)) + 64, tmp_k, rng) != 0)
+			if (ccn_random_bits(ccn_bitlen(n, ccec_cp_o(cp)) + 64, tmp_k, rng) != 0) {
+				cc_clear(sizeof tmp_k, tmp_k);
 				return -1;
+			}
 
 			cczp_mod(tmp_zp, k, tmp_k, NULL);
 
@@ -1037,6 +1070,8 @@ int ccec_generate_key(ccec_const_cp_t cp, struct ccrng_state* rng, ccec_full_ctx
 			have_k = any != 0;
 		}
 
+		// the unreduced draw determines the private scalar
+		cc_clear(sizeof tmp_k, tmp_k);
 		if (!have_k) {
 			ccn_zero(n, k);
 			return -1;
