@@ -9,7 +9,8 @@ void cchmac_init(const struct ccdigest_info *di, cchmac_ctx_t ctx,
 	{
 		// "keys longer than blocksize are shortened"
 		ccdigest(di, key_len, key, cchmac_data(di, ctx));
-		key_len = di->block_size;
+		// the digest fills output_size bytes; the rest of the block must be zero
+		memset(cchmac_data(di, ctx) + di->output_size, 0, di->block_size - di->output_size);
 	}
 	else
 	{

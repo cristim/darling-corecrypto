@@ -1,6 +1,7 @@
 // Clang is being weird
 #define HIDE_COMPLAINT
 #include <corecrypto/ccec.h>
+#include <corecrypto/private/ccstubs.h>
 #include <stdio.h>
 #include <corecrypto/cc_debug.h>
 #include <corecrypto/ccder.h>
@@ -12,7 +13,7 @@
 // essential reading: http://www.secg.org/sec1-v2.pdf
 
 size_t ccec_compact_import_pub_size(size_t in_len) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 #define k_ccec_cp_t_null ((ccec_const_cp_t)((const struct cczp_prime*)(NULL)))
@@ -40,13 +41,13 @@ void ccec_x963_export(const int fullkey, void *out, ccec_full_ctx_t key) {
 }
 int ccec_generate_key_legacy(ccec_const_cp_t cp,  struct ccrng_state *rng,
                              ccec_full_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 size_t ccec_rfc6637_wrap_key_size(ccec_pub_ctx_t public_key,
                                   unsigned long flags,
                                   size_t key_len) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 int ccec_rfc6637_wrap_key(ccec_pub_ctx_t public_key,
@@ -653,7 +654,7 @@ CC_CONST ccec_const_cp_t ccec_cp_521(void) {
 
 int ccec_compact_generate_key(ccec_const_cp_t cp,  struct ccrng_state *rng,
                               ccec_full_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 void ccec_compact_export(const int fullkey, void *out, ccec_full_ctx_t key) {
@@ -742,12 +743,12 @@ int ccec_import_pub(ccec_const_cp_t cp, size_t in_len, const uint8_t* in, ccec_p
 
 size_t
 ccec_signature_r_s_size(ccec_full_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 int ccec_verify_composite(ccec_pub_ctx_t key, size_t digest_len, const uint8_t *digest,
                           uint8_t *sig_r, uint8_t *sig_s, bool *valid) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 // True iff 0 < x < order. (ccn_is_zero is not usable here: ccn_n never returns 0.)
@@ -938,39 +939,39 @@ void ccec_export_pub(ccec_pub_ctx_t key, void* out) {
 };
 
 int ccec_der_import_priv(ccec_const_cp_t cp, size_t length, const uint8_t *data, ccec_full_ctx_t full_key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_generate_key_fips(ccec_const_cp_t cp,  struct ccrng_state *rng,
                            ccec_full_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_sign_composite(ccec_full_ctx_t key, size_t digest_len, const uint8_t *digest,
                         uint8_t *sig_r, uint8_t *sig_s, struct ccrng_state *rng) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_sign(ccec_full_ctx_t key, size_t digest_len, const uint8_t *digest,
               size_t *sig_len, uint8_t *sig, struct ccrng_state *rng) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_der_import_priv_keytype(size_t len, const uint8_t * data, ccoid_t *oid, size_t *n) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 const ccec_const_cp_t ccec_curve_for_length_lookup(size_t keylen, ...) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN((ccec_const_cp_t)(const struct cczp_prime *)NULL);
 }
 
 int ccec_compact_import_pub(ccec_const_cp_t cp, size_t in_len, const uint8_t *in, ccec_pub_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_compute_key(ccec_full_ctx_t private_key, ccec_pub_ctx_t public_key,
                      size_t *computed_key_len, uint8_t *computed_key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_generate_key(ccec_const_cp_t cp, struct ccrng_state* rng, ccec_full_ctx_t key) {
@@ -1123,21 +1124,21 @@ int ccecdh_compute_shared_secret(ccec_full_ctx_t private_key, ccec_pub_ctx_t pub
 int ccec_get_pubkey_components(ccec_pub_ctx_t key, size_t *nbits,
                            uint8_t *x, size_t *xsize,
                            uint8_t *y, size_t *ysize) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_get_fullkey_components(ccec_full_ctx_t key, size_t *nbits,
                             uint8_t *x, size_t *xsize,
                             uint8_t *y, size_t *ysize,
                             uint8_t *d, size_t *dsize) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_make_pub(size_t nbits,
                   size_t xlength, uint8_t *x,
                   size_t ylength, uint8_t *y,
                   ccec_pub_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_make_priv(size_t nbits,
@@ -1145,15 +1146,15 @@ int ccec_make_priv(size_t nbits,
                    size_t ylength, uint8_t *y,
                    size_t klength, uint8_t *k,
                    ccec_full_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_x963_import_priv(ccec_const_cp_t cp, size_t in_len, const uint8_t *in, ccec_full_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccec_x963_import_pub(ccec_const_cp_t cp, size_t in_len, const uint8_t *in, ccec_pub_ctx_t key) {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 size_t ccec_compact_import_priv_size(size_t in_len) {

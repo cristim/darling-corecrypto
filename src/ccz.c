@@ -1,9 +1,10 @@
 #include <corecrypto/ccz.h>
+#include <corecrypto/private/ccstubs.h>
 #include <stdio.h>
 
 size_t ccz_size(struct ccz_class *cls)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_init(struct ccz_class *cls, ccz *r)
@@ -33,17 +34,17 @@ void ccz_seti(ccz *r, uint64_t v)
 
 size_t ccz_bitlen(const ccz *s)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 size_t ccz_trailing_zeros(const ccz *s)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 size_t ccz_write_uint_size(const ccz *s)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_gcd(ccz *r, const ccz *s, const ccz *t)
@@ -79,7 +80,7 @@ void ccz_expmod(ccz *r, const ccz *s, const ccz *t, const ccz *u)
 
 bool ccz_bit(const ccz *s, size_t k)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_set_bit(ccz *r, size_t k, bool value)
@@ -89,7 +90,7 @@ void ccz_set_bit(ccz *r, size_t k, bool value)
 
 bool ccz_is_prime(const ccz *s, unsigned depth)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_write_uint(const ccz *s, size_t out_size, void *out)
@@ -99,7 +100,7 @@ void ccz_write_uint(const ccz *s, size_t out_size, void *out)
 
 size_t ccz_write_int_size(const ccz *s)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_write_int(const ccz *s, size_t out_size, void *out)
@@ -109,7 +110,7 @@ void ccz_write_int(const ccz *s, size_t out_size, void *out)
 
 size_t ccz_write_radix_size(const ccz *s, unsigned radix)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_write_radix(const ccz *s, size_t out_size, void *out, unsigned radix)
@@ -129,17 +130,17 @@ void ccz_read_int(ccz *r, size_t data_size, const uint8_t *data)
 
 int ccz_read_radix(ccz *r, size_t data_size, const char *data, unsigned radix)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }
 
 int ccz_cmp(const ccz *s, const ccz *t)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 int ccz_cmpi(const ccz *s, uint32_t v)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_neg(ccz *r)
@@ -204,17 +205,17 @@ void ccz_sqr(ccz *r, const ccz *s)
 
 bool ccz_is_zero(const ccz *s)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 bool ccz_is_one(const ccz *s)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 bool ccz_is_negative(const ccz *s)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ABORT();
 }
 
 void ccz_print(const ccz *s)
@@ -229,5 +230,5 @@ void ccz_lprint(const char *label, const ccz *s)
 
 int ccz_random_bits(ccz *r, size_t nbits, struct ccrng_state *rng)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_RETURN(CCERR_INTERNAL);
 }

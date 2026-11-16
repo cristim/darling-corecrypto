@@ -1,4 +1,5 @@
 #include <corecrypto/ccn.h>
+#include <corecrypto/private/ccstubs.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -402,11 +403,11 @@ void ccn_mul_ws(cc_size count, cc_unit *r, const cc_unit *s, const cc_unit *t, c
 }
 
 cc_unit ccn_mul1(cc_size n, cc_unit *r, const cc_unit *s, const cc_unit v) {
-  printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+  CC_STUB_ABORT();
 }
 
 cc_unit ccn_addmul1(cc_size n, cc_unit *r, const cc_unit *s, const cc_unit v) {
-  printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+  CC_STUB_ABORT();
 }
 
 void ccn_gcd(cc_size n, cc_unit *r, const cc_unit *s, const cc_unit *t) {
