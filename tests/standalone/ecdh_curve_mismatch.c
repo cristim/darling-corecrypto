@@ -1,3 +1,4 @@
+// CFLAGS: -Isrc/external/corecrypto/include
 /*
  * ccecdh_compute_shared_secret must refuse a private and a public key on different
  * curves (SP 800-56A: both parties use the same domain parameters) and leave the
