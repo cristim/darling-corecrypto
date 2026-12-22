@@ -1,3 +1,4 @@
+// CFLAGS: -Isrc/external/corecrypto/include
 /*
  * ccder.h does not require the result pointer of ccder_decode_uint64 to be non-null.
  * With NULL it must still check the INTEGER and return the end of it.
