@@ -1,3 +1,4 @@
+// CFLAGS: -Isrc/external/corecrypto/include
 /*
  * RSA key arithmetic works in stack arrays sized from the modulus, so a key from
  * untrusted DER must have a size limit: ccrsa_import_pub and ccrsa_init_pub accept
