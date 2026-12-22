@@ -699,6 +699,31 @@ size_t ccec_x963_import_priv_size(size_t in_len) {
 	return ccec_x963_keysize(in_len, 3);
 };
 
+// Partial public-key validation (SEC 1 v2 3.2.3.1, NIST SP 800-56A rev 3
+// 5.6.2.3): both coordinates below p and y^2 = x^3 + ax + b mod p. With
+// cofactor 1 it amounts to full validation; infinity has no 0x04 encoding.
+static bool ccec_pub_point_is_valid(ccec_const_cp_t cp, const cc_unit* x, const cc_unit* y) {
+	const cc_size n = ccec_cp_n(cp);
+	const cczp_const_t zp = (cczp_const_t)cp.zp;
+
+	// the field operations below need reduced operands, so this comes first
+	if (ccn_cmp(n, x, ccec_cp_p(cp)) >= 0 || ccn_cmp(n, y, ccec_cp_p(cp)) >= 0)
+		return false;
+
+	cc_unit lhs[n];
+	cc_unit rhs[n];
+
+	cczp_mul_mod(zp, lhs, y, y);
+
+	// (x^2 + a) x + b
+	cczp_mul_mod(zp, rhs, x, x);
+	cczp_add_mod(n, rhs, rhs, ccec_cp_a(cp), zp);
+	cczp_mul_mod(zp, rhs, rhs, x);
+	cczp_add_mod(n, rhs, rhs, ccec_cp_b(cp), zp);
+
+	return ccn_cmp(n, lhs, rhs) == 0;
+}
+
 int ccec_import_pub(ccec_const_cp_t cp, size_t in_len, const uint8_t* in, ccec_pub_ctx_t key) {
 	if (in_len < 1) {
 		#ifdef CORECRYPTO_DIAGNOSTIC_PRINTS
@@ -733,6 +758,15 @@ int ccec_import_pub(ccec_const_cp_t cp, size_t in_len, const uint8_t* in, ccec_p
 
 	ccn_read_uint(n, x, size, in + 1);
 	ccn_read_uint(n, y, size, in + 1 + size);
+
+	if (!ccec_pub_point_is_valid(cp, x, y)) {
+		#ifdef CORECRYPTO_DIAGNOSTIC_PRINTS
+			printf("%s: public key is not a point on the curve\n", __PRETTY_FUNCTION__);
+		#endif
+		ccn_zero(n, x);
+		ccn_zero(n, y);
+		return -1;
+	}
 
 	ccn_zero(n, z);
 	z[0] = 1;

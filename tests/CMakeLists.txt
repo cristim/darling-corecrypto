@@ -59,3 +59,14 @@ else()
 endif()
 
 add_test(NAME fips202_vectors COMMAND test_fips202)
+
+# ccec_import_pub public-key validation.
+if (DARLING)
+	add_darling_executable(test_ccec_import_pub standalone/ccec_import_pub.c)
+	install(TARGETS test_ccec_import_pub DESTINATION libexec/darling/usr/libexec)
+else()
+	add_executable(test_ccec_import_pub standalone/ccec_import_pub.c)
+	target_link_libraries(test_ccec_import_pub PRIVATE corecrypto)
+endif()
+
+add_test(NAME ccec_import_pub COMMAND test_ccec_import_pub)
