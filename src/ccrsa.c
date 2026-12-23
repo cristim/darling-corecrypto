@@ -4,6 +4,7 @@
 #include <corecrypto/ccrsa_priv.h>
 #include <corecrypto/cc_debug.h>
 #include <corecrypto/ccder.h>
+#include <corecrypto/private/ccstubs.h>
 
 // Reference used is https://tools.ietf.org/html/rfc8017
 
@@ -122,22 +123,22 @@ int ccrsa_pub_crypt(ccrsa_pub_ctx_t key, cc_unit* out, const cc_unit* in) {
 int ccrsa_generate_key(unsigned long nbits, ccrsa_full_ctx_t rsa_ctx,
                        size_t e_size, const void *e, struct ccrng_state *rng)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ERR();
 }
 
 int ccrsa_priv_crypt(ccrsa_full_ctx_t key, cc_unit *out, const cc_unit *in)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ERR();
 }
 
 cc_size ccder_decode_rsa_priv_n(const uint8_t *der, const uint8_t *der_end)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB(0);
 }
 
 const uint8_t *ccder_decode_rsa_priv(const ccrsa_full_ctx_t key, const uint8_t *der, const uint8_t *der_end)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB(NULL);
 }
 
 /*
@@ -161,24 +162,18 @@ int ccrsa_verify_pkcs1v15(ccrsa_pub_ctx_t key, const uint8_t* oid, size_t digest
 	cc_unit* exponent = ccrsa_ctx_e(key);
 
 	// mod_size is how many units are allocated for the modulus
-	// mod_len is how many bytes (*bytes*, not units) are in use
+	// mod_len is k of RFC 8017, the length of the modulus in octets
 	cc_size mod_used_bits = ccn_bitlen(mod_size, modulus);
-	cc_size mod_len = ccn_sizeof(mod_used_bits);
+	cc_size mod_len = (mod_used_bits + 7) / 8;
 	cc_size mod_byte_size = ccn_sizeof_n(mod_size);
 
-	cc_size sig_bits = ccn_bitsof_size(sig_len);
-
-	// number of bits in signature should equal the number of bits in modulus
-	if (sig_bits != mod_used_bits) {
+	// RFC 8017 section 8.2.2 step 1: the signature is k octets long
+	if (sig_len != mod_len) {
 		#if DEBUG
-			printf("%s: sig_bits (%zu) != mod_bits (%zu)\n", __PRETTY_FUNCTION__, sig_bits, mod_used_bits);
+			printf("%s: sig_len (%zu) != k (%zu)\n", __PRETTY_FUNCTION__, sig_len, (size_t)mod_len);
 		#endif
 		goto fail;
 	}
-
-	// Compute big uint representation of signature
-	cc_size sig_units = ccn_nof_size(sig_len);
-	cc_size sig_bytes = ccn_sizeof_n(sig_units);
 
 	// we allocate according to the size of the modulus
 	// because the `n` that will be used in the `cczp_power` function
@@ -186,7 +181,7 @@ int ccrsa_verify_pkcs1v15(ccrsa_pub_ctx_t key, const uint8_t* oid, size_t digest
 	// we have the same number of units allocated, 
 	s = __builtin_alloca(mod_byte_size);
 	memset(s, 0, mod_byte_size);
-	if (ccn_read_uint(sig_units, s, sig_len, sig)) {
+	if (ccn_read_uint(mod_size, s, sig_len, sig)) {
 		#if DEBUG
 			printf("%s: failed to read signature\n", __PRETTY_FUNCTION__);
 		#endif
@@ -194,7 +189,7 @@ int ccrsa_verify_pkcs1v15(ccrsa_pub_ctx_t key, const uint8_t* oid, size_t digest
 	}
 
 	// Verify that s is in the range of `0` and `modulus - 1`
-	if (ccn_cmp(sig_units, s, modulus) >= 0 || ccn_bitlen(sig_units, s) == 0) {
+	if (ccn_cmp(mod_size, s, modulus) >= 0 || ccn_bitlen(mod_size, s) == 0) {
 		#if DEBUG
 			printf("%s: s not in range of [0, modulus)\n", __PRETTY_FUNCTION__);
 		#endif
@@ -207,22 +202,21 @@ int ccrsa_verify_pkcs1v15(ccrsa_pub_ctx_t key, const uint8_t* oid, size_t digest
 	cczp_power(zp, m, s, exponent);
 
 	// convert `m` into an octet stream in `em`
-	em = __builtin_alloca(sig_bytes);
-	memset(em, 0, sig_bytes);
-	ccn_write_uint(sig_units, m, sig_bytes, em);
+	em = __builtin_alloca(mod_len);
+	ccn_write_uint(mod_size, m, mod_len, em);
 
 	// encode the digest into an EMSA-PKCS#1 v1.5 encoded message
 	// to compare with `em`
-	em_prime = __builtin_alloca(sig_bytes);
-	memset(em_prime, 0, sig_bytes);
-	if (ccrsa_emsa_pkcs1v15_encode(sig_bytes, em_prime, digest_len, digest, oid)) {
+	em_prime = __builtin_alloca(mod_len);
+	memset(em_prime, 0, mod_len);
+	if (ccrsa_emsa_pkcs1v15_encode(mod_len, em_prime, digest_len, digest, oid)) {
 		#if DEBUG
 			printf("%s: failed to encode with EMSA-PKCS#1 v1.5\n", __PRETTY_FUNCTION__);
 		#endif
 		goto fail;
 	}
 
-	*valid = !memcmp(em, em_prime, sig_bytes);
+	*valid = !memcmp(em, em_prime, mod_len);
 	if (!*valid) {
 		#if DEBUG
 			printf("%s: em != em_prime\n", __PRETTY_FUNCTION__);
@@ -264,12 +258,12 @@ ccrsa_generate_fips186_key(unsigned long nbits, ccrsa_full_ctx_t fk,
                            size_t e_size, const void *eBytes,
                            struct ccrng_state *rng1, struct ccrng_state *rng2)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ERR();
 }
 
 int ccrsa_export_pub(const ccrsa_pub_ctx_t key, size_t out_len, uint8_t *out)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ERR();
 }
 
 cc_size ccder_decode_rsa_pub_x509_n(const uint8_t *der, const uint8_t *der_end) {
@@ -288,17 +282,17 @@ cc_size ccder_decode_rsa_pub_x509_n(const uint8_t *der, const uint8_t *der_end) 
 
 size_t ccder_encode_rsa_priv_size(const ccrsa_full_ctx_t key)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB(0);
 }
 
 uint8_t *ccder_encode_rsa_priv(const ccrsa_full_ctx_t key, const uint8_t *der, uint8_t *der_end)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB(NULL);
 }
 
 size_t ccder_encode_rsa_pub_size(const ccrsa_pub_ctx_t key)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB(0);
 }
 
 int
@@ -314,7 +308,7 @@ ccrsa_make_fips186_key(unsigned long nbits,
                        cc_size *nm, cc_unit *r_m,
                        cc_size *nd, cc_unit *r_d)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ERR();
 }
 
 int ccrsa_get_pubkey_components(const ccrsa_pub_ctx_t pubkey, uint8_t *modulus, size_t *modulusLength, uint8_t *exponent, size_t *exponentLength)
@@ -343,7 +337,7 @@ int ccrsa_sign_pkcs1v15(ccrsa_full_ctx_t key, const uint8_t *oid,
                         size_t digest_len, const uint8_t *digest,
                         size_t *sig_len, uint8_t *sig)
 {
-	printf("DARLING CRYPTO STUB: %s\n", __PRETTY_FUNCTION__);
+	CC_STUB_ERR();
 }
 
 int ccrsa_make_priv(ccrsa_full_ctx_t key, size_t expLen, const void* exp, size_t pLen, const void* p, size_t qLen, const void* q) {
@@ -368,4 +362,9 @@ int ccrsa_verify_pss(ccrsa_pub_ctx_t key, const struct ccdigest_info* di1, const
 
 cczp_const_t ccrsa_ctx_private_zp(const ccrsa_full_ctx_t full_ctx) {
 	return (cczp_const_t)CCRSA_PRIV_CTX_T_ZP(full_ctx);
+}
+
+int ccrsa_recover_priv(ccrsa_full_ctx_t key, size_t modulus_length, const uint8_t *modulus,
+		size_t e_length, const uint8_t *e, size_t d_length, const uint8_t *d, struct ccrng_state *rng) {
+	CC_STUB_ERR();
 }
