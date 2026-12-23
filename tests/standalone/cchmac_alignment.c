@@ -1,3 +1,4 @@
+// CFLAGS: -Isrc/external/corecrypto/include
 /*
  * HMAC keeps its outer state in the context at an offset that is only 4-byte
  * aligned for the SHA-2 digests. cchmac must not access it as a struct

@@ -1,3 +1,4 @@
+// CFLAGS: -Isrc/external/corecrypto/include
 /*
  * cczp_init must refuse a modulus that cczp_mod cannot reduce by: zero, and a
  * power of the unit base (one included), whose Barrett reciprocal (HAC 14.42)

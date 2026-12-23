@@ -1,3 +1,4 @@
+// CFLAGS: -Isrc/external/corecrypto/include
 /*
  * MD4 against RFC 1320 (A.5), and HMAC-MD4 against its definition (RFC 2104)
  * computed with plain MD4. AddressSanitizer also checks that the initial state
