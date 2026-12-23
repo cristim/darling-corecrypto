@@ -59,3 +59,14 @@ else()
 endif()
 
 add_test(NAME fips202_vectors COMMAND test_fips202)
+
+# EC private keys in DER (ccec_der_import_priv).
+if (DARLING)
+	add_darling_executable(test_ec_private_key_import standalone/ec_private_key_import.c)
+	install(TARGETS test_ec_private_key_import DESTINATION libexec/darling/usr/libexec)
+else()
+	add_executable(test_ec_private_key_import standalone/ec_private_key_import.c)
+	target_link_libraries(test_ec_private_key_import PRIVATE corecrypto)
+endif()
+
+add_test(NAME ec_private_key_import COMMAND test_ec_private_key_import)
