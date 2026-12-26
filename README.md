@@ -32,7 +32,7 @@ cmake --build build
 build/tests/test_corecrypto
 ```
 
-`ctest` runs the post-quantum and FIPS 202 known-answer tests. `test_corecrypto` has the other tests and isn't registered with CTest, so run it yourself. Nothing here is installed into Darling.
+`ctest` runs all tests that are registered with CTest. `test_corecrypto` has more tests and isn't registered, so run it yourself. Nothing here is installed into Darling.
 
 To test inside Darling, configure the [Darling build](https://docs.darlinghq.org/build-instructions.html) with `-DENABLE_TESTS=ON`. After installing, the programs are in `/usr/libexec`:
 
